@@ -1,0 +1,9 @@
+// Tempel di https://dbdiagram.io untuk versi interaktif skema
+Table pelanggan { id_pelanggan char(4) [pk]  nama_pelanggan varchar(50) [not null] }
+Table supplier { id_supplier char(4) [pk]  nama_supplier varchar(50) [not null, unique]  jenis_usaha varchar(30)  alamat varchar(100)  telepon varchar(15) }
+Table barang { kode_barang char(5) [pk]  nama_barang varchar(60) [not null, unique]  kategori varchar(20) [not null]  satuan varchar(15) [not null] }
+Table produk { kode_produk char(4) [pk]  nama_produk varchar(50) [not null, unique]  kategori varchar(30) [not null]  satuan varchar(15) [not null]  harga_jual decimal(10,2) [not null]  kode_barang char(5) [ref: > barang.kode_barang] }
+Table penjualan { no_penjualan char(6) [pk]  tanggal date [not null]  id_pelanggan char(4) [not null, ref: > pelanggan.id_pelanggan]  cara_pesan enum [not null]  status_bayar enum [not null]  metode_bayar varchar(20)  ongkir decimal(10,2)  keterangan varchar(100) }
+Table detail_penjualan { no_penjualan char(6) [pk, ref: > penjualan.no_penjualan]  kode_produk char(4) [pk, ref: > produk.kode_produk]  jumlah int [not null]  harga_satuan decimal(10,2) [not null] }
+Table pembelian { no_pembelian char(6) [pk]  no_nota_supplier varchar(30) [not null]  tanggal datetime [not null]  id_supplier char(4) [not null, ref: > supplier.id_supplier]  uang_bayar decimal(10,2) [not null] }
+Table detail_pembelian { no_pembelian char(6) [pk, ref: > pembelian.no_pembelian]  kode_barang char(5) [pk, ref: > barang.kode_barang]  jumlah int [not null]  harga_satuan decimal(10,2) [not null] }
